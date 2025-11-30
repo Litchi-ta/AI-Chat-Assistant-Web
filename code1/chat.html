@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI 聊天助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .chatContainer {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        #historyArea {
+            /*background-color: lightblue;*/
+            height: 600px;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        #inputArea {
+            /*background-color: lightpink;*/
+            display: flex;
+            justify-content: space-between;
+            padding: 16px;
+        }
+
+        #messageInput {
+            flex-grow: 1;
+            padding: 8px;
+        }
+
+        #sendButton {
+            margin-left: 8px;
+            padding: 8px 16px;
+        }
+
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+        }
+        .message-content {
+            padding: 8px 16px;
+            border-radius: 16px;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .ai-message {
+            justify-content: flex-start;
+        }
+
+        .user-message .message-content {
+            background: #007bff;
+            color: white;
+        }
+        .ai-message .message-content {
+            background: #e9ecef;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chatContainer">
+    <div id="historyArea"></div>
+    <div id="inputArea">
+        <input type="text" id="messageInput" placeholder="输入消息...">
+        <button id="sendButton">发送</button>
+    </div>
+</div>
+
+<script>
+    // 找到目标元素
+    const messageInput = document.getElementById('messageInput');
+    const sendButton = document.getElementById('sendButton');
+    const historyArea = document.getElementById('historyArea');
+
+    // 给 xxx 添加事件
+    sendButton.addEventListener('click', send);
+    messageInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            send();
+        }
+    });
+
+    // 各种方法
+    function send() {
+        const message = messageInput.value;
+        //alert(message);
+        if(message) {
+            addMessage(message);
+            messageInput.value = '';
+
+            // 模拟 AI 的响应
+            setTimeout(() => {
+                addMessage("来自 AI 的响应：" + message, true);
+            }, 300);
+        }
+    }
+
+    function addMessage(content, isAI = false) {
+        const messageDiv = document.createElement('div');
+        //messageDiv.className = `message`;
+        messageDiv.className = `message ${isAI ? 'ai-message' : 'user-message'}`;
+
+        const messageContent = document.createElement('div');
+        messageContent.className = 'message-content';
+        messageContent.textContent = content;
+
+        messageDiv.appendChild(messageContent);
+        historyArea.appendChild(messageDiv);
+
+        // 滚动到最新消息
+        historyArea.scrollTop = historyArea.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
